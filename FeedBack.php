@@ -1,0 +1,341 @@
+<?php
+include('./admin/conection.php');
+include('function.php');
+session_start();
+?>
+
+
+
+
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="x-ua-compatible" content="ie=edge">
+	<title>Wishlist || Hurst</title>
+	<meta name="description"
+		content="Hurst – Furniture Store eCommerce HTML Template is a clean and elegant design – suitable for selling flower, cookery, accessories, fashion, high fashion, accessories, digital, kids, watches, jewelries, shoes, kids, furniture, sports….. It has a fully responsive width adjusts automatically to any screen size or resolution.">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<link rel="shortcut icon" type="image/x-icon" href="img/favicon.ico">
+	<!-- Place favicon.ico in the root directory -->
+
+	<!-- Google Font -->
+	<link href='https://fonts.googleapis.com/css?family=Lato:400,700,900' rel='stylesheet' type='text/css'>
+	<link href='https://fonts.googleapis.com/css?family=Bree+Serif' rel='stylesheet' type='text/css'>
+
+	<!-- all css here -->
+	<!-- bootstrap v3.3.6 css -->
+	<link rel="stylesheet" href="css/bootstrap.min.css">
+	<!-- animate css -->
+	<link rel="stylesheet" href="css/animate.min.css">
+	<!-- jquery-ui.min css -->
+	<link rel="stylesheet" href="css/jquery-ui.min.css">
+	<!-- meanmenu css -->
+	<link rel="stylesheet" href="css/meanmenu.min.css">
+	<!-- nivo-slider css -->
+	<link rel="stylesheet" href="lib/css/nivo-slider.css">
+	<link rel="stylesheet" href="lib/css/preview.css">
+	<!-- slick css -->
+	<link rel="stylesheet" href="css/slick.min.css">
+	<!-- lightbox css -->
+	<link rel="stylesheet" href="css/lightbox.min.css">
+	<!-- material-design-iconic-font css -->
+	<link rel="stylesheet" href="css/material-design-iconic-font.css">
+	<!-- All common css of theme -->
+	<link rel="stylesheet" href="css/default.css">
+	<!-- style css -->
+	<link rel="stylesheet" href="style.min.css">
+	<!-- shortcode css -->
+	<link rel="stylesheet" href="css/shortcode.css">
+	<!-- responsive css -->
+	<link rel="stylesheet" href="css/responsive.css">
+	<!-- modernizr css -->
+	<script src="js/vendor/modernizr-3.11.2.min.js"></script>
+
+	<style>
+		table {
+			border-collapse: collapse;
+			margin-left: 300px;
+			margin-top: 50px;
+			padding: 100px;
+			margin-bottom: 100px;
+		}
+
+		th,
+		td {
+			border: 1px solid #ddd;
+			padding: 8px;
+			text-align: left;
+			font-size: 20px;
+		}
+
+		th {
+			background-color: #E6BF83;
+			text-align: center;
+		}
+
+		.cart_img {
+			width: 30px;
+			height: 30px;
+			object-fit: contain;
+		}
+	</style>
+
+
+</head>
+
+<body>
+	<!-- heder start-->
+	<?php
+	include_once "header2.php";
+	?>
+
+
+
+
+	<!-- HEADING-BANNER START -->
+	<div class="heading-banner-area overlay-bg">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-12">
+					<div class="heading-banner">
+						<div class="heading-banner-title">
+							<h2>FeedBack</h2>
+						</div>
+						<div class="breadcumbs pb-15">
+							<ul>
+								<li><a href="index.html">Home</a></li>
+								<li>FeedBack</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<div class="container">
+		<table>
+			<thead>
+				<!-- <tr>
+				<th>Image</th>
+				<th>Name</th>
+				<th>Message</th>
+			</tr> -->
+			</thead>
+			<tbody>
+				<?php
+				$cart_query = "SELECT * FROM `feedback`";
+				$result = mysqli_query($conn, $cart_query);
+
+				if (mysqli_num_rows($result) > 0) {
+					while ($row = mysqli_fetch_assoc($result)) {
+						echo "<tr>";
+						echo "<td><img src='./img/login-avatar.png' class='cart_img'></td>"; // Removed the extra double quote
+						echo "<td>" . $row["Name"] . "</td>";
+						echo "<td>" . $row["Message"] . "</td>";
+						echo "</tr>";
+					}
+				} else {
+					echo "<tr><td colspan='3'>No feedback available</td></tr>";
+				}
+
+
+				// Close the database connection
+				mysqli_close($conn);
+				?>
+			</tbody>
+		</table>
+	</div>
+
+
+
+
+	<!-- FOOTER START -->
+	<footer>
+		<!-- Footer-area start -->
+		<div class="footer-area footer-2">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-4 col-md-6">
+						<div class="single-footer">
+							<h3 class="footer-title  title-border">Contact Us</h3>
+							<ul class="footer-contact">
+								<li><span>Address :</span>28 Green Tower, Street Name,<br>New York City, USA</li>
+								<li><span>Cell-Phone :</span>012345 - 123456789</li>
+								<li><span>Email :</span>your-email@gmail.com</li>
+							</ul>
+						</div>
+					</div>
+					<div class="col-lg-2 col-md-3 col-sm-6">
+						<div class="single-footer">
+							<h3 class="footer-title  title-border">accounts</h3>
+							<ul class="footer-menu">
+								<li><a href="#"><i class="zmdi zmdi-dot-circle"></i>My Account</a></li>
+								<li><a href="FeedBack.php"><i class="zmdi zmdi-dot-circle"></i>FeedBack</a></li>
+								<li><a href="cart.php"><i class="zmdi zmdi-dot-circle"></i>My Cart</a></li>
+								<li><a href="Contact_us.php"><i class="zmdi zmdi-dot-circle"></i>Contact</a></li>
+								<li><a href="iproduct.php"><i class="zmdi zmdi-dot-circle"></i>Product</a></li>
+							</ul>
+						</div>
+					</div>
+					<div class="col-lg-2 col-md-3 col-sm-6">
+						<div class="single-footer">
+							<h3 class="footer-title  title-border">shipping</h3>
+							<ul class="footer-menu">
+								<li><a href="collection.php"><i class="zmdi zmdi-dot-circle"></i>Collection</a></li>
+								<li><a href="BadRoom.php"><i class="zmdi zmdi-dot-circle"></i>BadRoom Product</a></li>
+								<li><a href="OutDoor.php"><i class="zmdi zmdi-dot-circle"></i>OutDoor Product</a></li>
+								<li><a href="about.php"><i class="zmdi zmdi-dot-circle"></i>About</a></li>
+								<li><a href="collection.php"><i class="zmdi zmdi-dot-circle"></i>Specials</a></li>
+							</ul>
+						</div>
+					</div>
+					<div class="col-lg-4 col-md-6">
+						<div class="single-footer newsletter-item">
+							<h3 class="footer-title  title-border">Email Newsletters</h3>
+							<div class="footer-subscribe">
+								<form action="#">
+									<input type="text" name="email" placeholder="Email Address..." />
+									<button class="button-one submit-btn-4" type="submit"
+										data-text="Subscribe">Subscribe</button>
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- Footer-area end -->
+		<!-- Copyright-area start -->
+		<div class="copyright-area copyright-2">
+			<div class="container">
+				<div class="row">
+					<div class="col-md-6">
+						<div class="copyright">
+							<p class="mb-0">&copy; <a href="https://themeforest.net/user/codecarnival/portfolio"
+									target="_blank">CodeCarnival </a> 2022. All Rights Reserved.</p>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="payment  text-md-end">
+							<a href="#"><img src="img/payment/1.png" alt="" /></a>
+							<a href="#"><img src="img/payment/2.png" alt="" /></a>
+							<a href="#"><img src="img/payment/3.png" alt="" /></a>
+							<a href="#"><img src="img/payment/4.png" alt="" /></a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- Copyright-area start -->
+	</footer>
+	<!-- FOOTER END -->
+	<!-- QUICKVIEW PRODUCT -->
+	<div id="quickview-wrapper">
+		<!-- Modal -->
+		<div class="modal fade" id="productModal" tabindex="-1" role="dialog">
+			<div class="modal-dialog" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<button type="button" class="close" data-bs-dismiss="modal" aria-label="Close"><span
+								aria-hidden="true">&times;</span></button>
+					</div>
+					<div class="modal-body">
+						<div class="modal-product">
+							<div class="product-images">
+								<div class="main-image images">
+									<img alt="#" src="img/product/quickview-photo.jpg" />
+								</div>
+							</div><!-- .product-images -->
+
+							<div class="product-info">
+								<h1>Aenean eu tristique</h1>
+								<div class="price-box-3">
+									<hr />
+									<div class="s-price-box">
+										<span class="new-price">$160.00</span>
+										<span class="old-price">$190.00</span>
+									</div>
+									<hr />
+								</div>
+								<a href="shop.html" class="see-all">See all features</a>
+								<div class="quick-add-to-cart">
+									<form method="post" class="cart">
+										<div class="numbers-row">
+											<input type="number" id="french-hens" value="3" min="1">
+										</div>
+										<button class="single_add_to_cart_button" type="submit">Add to cart</button>
+									</form>
+								</div>
+								<div class="quick-desc">
+									Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam fringilla augue nec est
+									tristique auctor. Donec non est at libero.
+								</div>
+								<div class="social-sharing">
+									<div class="widget widget_socialsharing_widget">
+										<h3 class="widget-title-modal">Share this product</h3>
+										<ul class="social-icons">
+											<li><a target="_blank" title="Google +" href="#"
+													class="gplus social-icon"><i class="zmdi zmdi-google-plus"></i></a>
+											</li>
+											<li><a target="_blank" title="Twitter" href="#"
+													class="twitter social-icon"><i class="zmdi zmdi-twitter"></i></a>
+											</li>
+											<li><a target="_blank" title="Facebook" href="#"
+													class="facebook social-icon"><i class="zmdi zmdi-facebook"></i></a>
+											</li>
+											<li><a target="_blank" title="LinkedIn" href="#"
+													class="linkedin social-icon"><i class="zmdi zmdi-linkedin"></i></a>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div><!-- .product-info -->
+						</div><!-- .modal-product -->
+					</div><!-- .modal-body -->
+				</div><!-- .modal-content -->
+			</div><!-- .modal-dialog -->
+		</div>
+		<!-- END Modal -->
+	</div>
+	<!-- END QUICKVIEW PRODUCT -->
+
+	</div>
+	<!-- WRAPPER END -->
+
+	<!-- all js here -->
+	<!-- jquery latest version -->
+	<script src="js/vendor/jquery-3.6.0.min.js"></script>
+	<script src="js/vendor/jquery-migrate-3.3.2.min.js"></script>
+	<!-- bootstrap js -->
+	<script src="js/bootstrap.bundle.min.js"></script>
+	<!-- jquery.meanmenu js -->
+	<script src="js/jquery.meanmenu.js"></script>
+	<!-- slick.min js -->
+	<script src="js/slick.min.js"></script>
+	<!-- jquery.treeview js -->
+	<script src="js/jquery.treeview.js"></script>
+	<!-- lightbox.min js -->
+	<script src="js/lightbox.min.js"></script>
+	<!-- jquery-ui js -->
+	<script src="js/jquery-ui.min.js"></script>
+	<!-- jquery.nivo.slider js -->
+	<script src="lib/js/jquery.nivo.slider.js"></script>
+	<script src="lib/home.js"></script>
+	<!-- jquery.nicescroll.min js -->
+	<script src="js/jquery.nicescroll.min.js"></script>
+	<!-- countdon.min js -->
+	<script src="js/countdon.min.js"></script>
+	<!-- wow js -->
+	<script src="js/wow.min.js"></script>
+	<!-- plugins js -->
+	<script src="js/plugins.js"></script>
+	<!-- main js -->
+	<script src="js/main.min.js"></script>
+</body>
+
+</html>
